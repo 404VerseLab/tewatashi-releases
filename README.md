@@ -1,26 +1,32 @@
 # Tewatashi
 
-自分のスマホと PC の間で、コピーしたテキストや画像、ファイルを手渡しするアプリです。同じネットワークの中で、端末どうしが直接やり取りします（暗号化しています）。
+自分のスマホと PC の間で、コピーしたテキストや画像、ファイル、その場でカメラで撮った写真を手渡しするアプリです。同じネットワークの中で、端末どうしが直接やり取りします（暗号化しています）。
 
-このリポジトリには、配るファイルだけを置いています。[Releases](../../releases) から、お使いの OS のファイルを 1 つ選んでください。
+このリポジトリには、配るファイルだけを置いています。下の表から、お使いの OS のファイルを 1 つダウンロードしてください。
+
+**ブラウザーの拡張機能のページから来た方へ**: 拡張機能を使うには、このアプリが、渡す側と受け取る側の両方の端末に必要です。
+
+1. 両方の端末に、下の表のファイルをインストールします
+2. 両方で Tewatashi を開き、「端末を追加」で登録します（[使い始める](#使い始める)）
+3. ブラウザーで、拡張機能のボタンを押します
 
 ## インストール
 
 | OS | ファイル | インストール方法 |
 |---|---|---|
-| macOS 13 以降 | `Tewatashi_<版>_universal.dmg` | 開いて、Tewatashi を「アプリケーション」にドラッグします |
-| Windows 10・11（64 ビット） | `Tewatashi_<版>_x64-setup.exe` | 開いて、案内に沿って進めます。途中でファイアウォールの許可のために、管理者の確認が 1 回出ます |
-| Ubuntu 24.04 以降・Debian 13 以降（64 ビット） | `Tewatashi_<版>_amd64.deb` | `sudo apt install ./Tewatashi_<版>_amd64.deb` |
-| Android 10 以降 | `Tewatashi_<版>.apk` | スマホのブラウザーでダウンロードして開きます。「この提供元のアプリを許可」を求められたら、許可してから「インストール」を押します |
+| macOS 13 以降 | [Tewatashi_0.3.0_universal.dmg](https://github.com/404VerseLab/tewatashi-releases/releases/download/v0.3.0/Tewatashi_0.3.0_universal.dmg) | 開いて、Tewatashi を「アプリケーション」にドラッグします |
+| Windows 10・11（64 ビット） | [Tewatashi_0.3.0_x64-setup.exe](https://github.com/404VerseLab/tewatashi-releases/releases/download/v0.3.0/Tewatashi_0.3.0_x64-setup.exe) | 開いて、案内に沿って進めます。途中でファイアウォールの許可のために、管理者の確認が 1 回出ます |
+| Ubuntu 24.04 以降・Debian 13 以降（64 ビット） | [Tewatashi_0.3.0_amd64.deb](https://github.com/404VerseLab/tewatashi-releases/releases/download/v0.3.0/Tewatashi_0.3.0_amd64.deb) | `sudo apt install ./Tewatashi_0.3.0_amd64.deb` |
+| Android 10 以降 | [Tewatashi_0.3.0.apk](https://github.com/404VerseLab/tewatashi-releases/releases/download/v0.3.0/Tewatashi_0.3.0.apk) | スマホのブラウザーでダウンロードして開きます。「この提供元のアプリを許可」を求められたら、許可してから「インストール」を押します |
 
 - Windows では、まだ署名していないので「Windows によって PC が保護されました」と出ることがあります。「詳細情報」→「実行」と進んでください
 - ウイルス対策ソフトが「不審なファイル」と知らせることがあります。署名がまだ無いためです
-- Ubuntu でアンインストールするときは `sudo apt remove tewatashi` です
+- Ubuntu・Debian でアンインストールするときは、画面の上のバーのアイコンのメニューから Tewatashi を終了し、`sudo apt remove tewatashi` を実行します。終了しないと、サインアウトするまで動き続けます
 - Android では、Tewatashi の画面を開いている間だけ受け取れます。受け取るときは、先に開いておいてください
 - Android 版は Google Play ではなく、ここで配っています。Google Play プロテクトが確認を求めることがあります。そのときは、案内に沿って「インストール」を選んでください
 - iPhone・iPad 版は、App Store で公開する準備をしています
 
-説明書は `Tewatashi-guide.txt` です。
+説明書は [Tewatashi-guide.txt](https://github.com/404VerseLab/tewatashi-releases/releases/download/v0.3.0/Tewatashi-guide.txt) です。ほかのファイルと前のバージョンは [Releases](../../releases) にあります。
 
 ## コマンドライン版（tewatashi-cli）
 
@@ -34,16 +40,16 @@ tewatashi-cli listen --save-dir ~/incoming                        # 受け取り
 
 | OS | ファイル |
 |---|---|
-| macOS 13 以降（Apple シリコン、Intel） | `tewatashi-cli_<版>_macos-universal.zip` |
-| Windows 10・11（64 ビット） | `tewatashi-cli_<版>_windows-x64.zip` |
-| Linux x86_64（静的リンク） | `tewatashi-cli_<版>_linux-x64.tar.gz` |
-| Linux arm64（静的リンク。Raspberry Pi など） | `tewatashi-cli_<版>_linux-arm64.tar.gz` |
+| macOS 13 以降（Apple シリコン、Intel） | `tewatashi-cli_<バージョン>_macos-universal.zip` |
+| Windows 10・11（64 ビット） | `tewatashi-cli_<バージョン>_windows-x64.zip` |
+| Linux x86_64（静的リンク） | `tewatashi-cli_<バージョン>_linux-x64.tar.gz` |
+| Linux arm64（静的リンク。Raspberry Pi など） | `tewatashi-cli_<バージョン>_linux-arm64.tar.gz` |
 
 展開した `tewatashi-cli` を PATH の通った場所に置きます。使い方は、同じ zip・tar.gz に入っている `tewatashi-cli-guide.txt`（Releases にも単独で置いています）を見てください。
 
 ## 初めて起動するとき
 
-- **Mac**: 「ローカルネットワーク上のデバイスを検索」と「通知」の許可を求められたら、許可してください。許可しないと相手が見つかりません
+- **Mac**: 「ローカルネットワーク上のデバイスを検索」と「通知」の許可を求められたら、許可してください。「ローカルネットワーク」を許可しないと相手が見つからず、「通知」を許可しないと受け取ったときの知らせが出ません。初めてカメラを使うときは、カメラの許可も求められます（使わなければ要りません）
 - **Windows**: 入れる途中で「ファイアウォールの許可を作ります」と出たら「OK」を押し、続く Windows の確認（Windows Command Processor）で「はい」を押してください。自宅などの「プライベート ネットワーク」で受け取れるようになります。カフェなどの「パブリック ネットワーク」では受け取れません。自宅の Wi-Fi が「パブリック」になっているときは、Windows の設定で「プライベート」に変えてください
   - 作らなかったときは、初めて起動したときに Windows の確認が出ます。「許可」を押すと受け取れます（Windows によっては、パブリック ネットワークでも受け取るようになります）。「キャンセル」を押すと受け取れなくなります。そのときは、もう一度インストールし直して許可を作ってください
   - ウイルスバスターなど、ほかのソフトのファイアウォールを使っているときは、そのソフトで Tewatashi を許可してください
@@ -62,9 +68,21 @@ tewatashi-cli listen --save-dir ~/incoming                        # 受け取り
 
 相手が「見つかりません」と出ていても、Tailscale などでつながっていれば渡せます（「渡す」は控えめな色で押せます）。
 
+## 見ているページを渡す
+
+ブラウザーの拡張機能を使うと、見ているページやリンクを別の端末に渡して、その端末のブラウザーで開けます。Mac の Safari 用はアプリに入っていて、設定の「Safari でオンにする」から使えます（Safari 18.4 以降）。Chrome・Edge・Firefox 用は、ストアで公開する準備をしています。渡す側と受け取る側の両方に、0.3.0 以降のアプリが必要です。
+
+Android では、ブラウザーの「共有」から Tewatashi を選んでも渡せます。
+
+## アップデート
+
+初めて起動したときに「アップデートを通知しますか？」と聞かれます。「通知する」を選ぶと、1 日 1 回、GitHub に最新の番号を問い合わせ、新しいバージョンがあればメイン画面で知らせます。渡したものの中身や端末の情報は送りません（GitHub には IP アドレスと時刻が伝わります）。設定でいつでもオフにできます。
+
+新しいバージョンは、ここからダウンロードして、同じ手順でインストールしてください。登録した端末と設定は、そのまま使えます。Mac では、先にメニューバーのアイコンのメニューから Tewatashi を終了してください（起動したままだと置き換えられません）。Ubuntu・Debian では、インストールしたあと Tewatashi を一度終了し、開き直してください。それまでは、前のバージョンのまま動きます。
+
 ## ファイルを確かめる
 
-各版には `SHA256SUMS.txt` を付けています（GUI とコマンドライン版の両方）。ダウンロードしたファイルが壊れたり書き換えられたりしていないかを、次のように確かめられます。
+各バージョンには `SHA256SUMS.txt` を付けています（GUI とコマンドライン版の両方）。ダウンロードしたファイルが壊れたり書き換えられたりしていないかを、次のように確かめられます。
 
 ```
 shasum -a 256 -c SHA256SUMS.txt --ignore-missing     # macOS・Linux
@@ -72,7 +90,7 @@ shasum -a 256 -c SHA256SUMS.txt --ignore-missing     # macOS・Linux
 
 ## 困ったとき
 
-不具合や要望は [Issues](../../issues) にお寄せください。Issues は誰でも読めるので、端末の名前や IP アドレス、渡したものの中身は書かないでください。
+不具合や要望は [Issues](../../issues) にお寄せください。Issues は誰でも読めるので、端末の名前や IP アドレス、渡したものの中身は書かないでください。アプリのログにも端末の名前と IP アドレスが入るので、貼り付けずに「ログがあります」とだけ書いてください。調べるのに必要なときは、開発者が Issues で送り方をお知らせします。
 
 ## 利用条件
 
